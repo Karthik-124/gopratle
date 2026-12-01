@@ -35,8 +35,11 @@ backend/
   test/         # API tests
   integration/  # real MongoDB persistence tests
 shared/         # category definitions, validation, test fixtures
+docs/           # deployment setup
 render.yaml     # Render API configuration
 ```
 
 `POST /api/requirements` saves typed planner, performer or crew documents in the `requirements` collection. Validation runs on both sides; retries use a unique submission ID. Drafts stay in the browser until posting. One category per brief; budgets are total INR amounts; category-specific fields are reasonable assumptions because the brief does not prescribe them.
+
+[Deployment setup](docs/DEPLOYMENT.md). Render's free API may take time to wake after inactivity. Authentication and provider matching are outside the current scope.
 

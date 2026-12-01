@@ -1,7 +1,7 @@
 import "./globals.css";
 
 export const metadata = {
-  title: "Post a requirement | GoPratle",
+  title: "GoPratle",
   description: "Build an event brief for planners, performers, and crew.",
 };
 
