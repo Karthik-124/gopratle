@@ -2,8 +2,14 @@
   "name": "gopratle",
   "version": "1.0.0",
   "private": true,
-  "workspaces": ["frontend", "backend", "shared"],
-  "engines": { "node": ">=22.13.0" },
+  "workspaces": [
+    "frontend",
+    "backend",
+    "shared"
+  ],
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "scripts": {
     "dev": "concurrently -k -n web,api \"npm run dev -w frontend\" \"npm run dev -w backend\"",
     "build": "npm run build -w frontend",
@@ -11,5 +17,8 @@
     "test": "node --test shared/test/*.test.js backend/test/*.test.js",
     "test:integration": "node --test backend/integration/*.test.js"
   },
-  "devDependencies": { "concurrently": "^9.2.1" }
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "prettier": "^3.10.1"
+  }
 }

@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: gopratle-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev --workspace backend --workspace shared
+    startCommand: npm run start -w backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.14.0
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: MONGODB_URI
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false

@@ -2,14 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { validateRequirement, normalizeRequirement } from "../requirements.js";
 
-export function fixture(category = "planner") {
-  const details = {
-    planner: { services: ["Full event planning"], guestCount: 200, planningStage: "Starting from scratch", support: "End-to-end planning & execution" },
-    performer: { actType: "Live band", style: "Jazz", performerCount: 4, duration: 90, equipment: "Provided at the venue" },
-    crew: { roles: ["Stage & production"], headcount: 8, experience: "Some event experience", shiftHours: 8, callTime: "09:00", meals: "Provided" },
-  };
-  return { eventName: "Winter gathering", eventType: "Corporate event", startDate: "2099-12-12", endDate: "", location: "Hyderabad", venue: "", category, details: details[category], budget: "50000", contactName: "Test User", email: "test@example.com", notes: "" };
-}
+import { fixture } from "./fixtures.js";
 
 test("all categories accept a complete brief and normalize only their own fields", () => {
   for (const category of ["planner", "performer", "crew"]) {
@@ -51,7 +44,14 @@ test("invalid category, selections, counts and contact data are rejected", () =>
   data.budget = true;
   data.email = "invalid";
   const errors = validateRequirement(data);
-  for (const key of ["details.headcount", "details.roles", "details.callTime", "budget", "email"]) assert.ok(errors[key]);
+  for (const key of [
+    "details.headcount",
+    "details.roles",
+    "details.callTime",
+    "budget",
+    "email",
+  ])
+    assert.ok(errors[key]);
   data.category = "__proto__";
   assert.ok(validateRequirement(data).category);
 });
