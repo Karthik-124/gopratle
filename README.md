@@ -34,12 +34,17 @@ backend/
   src/          # Express app, Mongoose models, startup
   test/         # API tests
   integration/  # real MongoDB persistence tests
-shared/         # category definitions, validation, test fixtures
-docs/           # deployment setup
+shared/         # category fields and validation used by both apps
 render.yaml     # Render API configuration
 ```
 
 `POST /api/requirements` saves typed planner, performer or crew documents in the `requirements` collection. Validation runs on both sides; retries use a unique submission ID. Drafts stay in the browser until posting. One category per brief; budgets are total INR amounts; category-specific fields are reasonable assumptions because the brief does not prescribe them.
 
-[Deployment setup](docs/DEPLOYMENT.md). Render's free API may take time to wake after inactivity. Authentication and provider matching are outside the current scope.
+## Deployment
+
+- **Vercel:** root directory `frontend`, Node.js 24.x, include source files outside the root directory. Set `NEXT_PUBLIC_API_URL` to the Render API origin before building.
+- **Render:** use `render.yaml`. Configure private `MONGODB_URI` and set `FRONTEND_ORIGIN` to the exact frontend origin. Allow Render's outbound IP ranges in Atlas.
+- Database: `gopratle`; collection: `requirements`. Render's free API may take time to wake after inactivity.
+
+Authentication and provider matching are outside the current scope.
 
