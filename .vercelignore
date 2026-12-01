@@ -1,0 +1,8 @@
+.local/**
+**/.env
+**/.env.*
+**/node_modules/**
+**/.next/**
+.git/**
+test-results/**
+coverage/**
