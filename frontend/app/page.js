@@ -221,6 +221,7 @@ export default function Home() {
       id: name,
       name,
       value: data[name],
+      required: !["venue", "endDate", "notes"].includes(name),
       disabled: sending || !hydrated,
       onChange: (event) => update(name, event.target.value),
       "aria-invalid": Boolean(errors[name]),

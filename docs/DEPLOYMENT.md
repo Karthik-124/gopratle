@@ -29,3 +29,5 @@ Run the checks locally first: `npm test`, `npm run test:integration`, `npm run b
 Submit one brief for each category. In Atlas, inspect `gopratle.requirements` and filter on `{ category: "planner" }`, `{ category: "performer" }`, or `{ category: "crew" }`. Verify `details`, numeric `budget`, timestamps, and the reference `_id` against the browser receipt.
 
 No deployment is claimed until the production health check and a real submission succeed. Authentication, provider matching and an admin dashboard are intentionally beyond this assignment.
+
+Provider references: [Vercel monorepo setup](https://vercel.com/docs/monorepos/monorepo-faq), [Render outbound IP ranges](https://render.com/docs/outbound-ip-addresses), [Render free service behavior](https://render.com/docs/free), [Atlas network access](https://www.mongodb.com/docs/atlas/security/ip-access-list/).

@@ -7,6 +7,23 @@ import { fixture } from "../../shared/test/fixtures.js";
 
 const app = createApp();
 
+test("malformed category and date types return field errors, not server errors", async () => {
+  for (const category of [["planner"], { toString: null }]) {
+    const result = await request(app)
+      .post("/api/requirements")
+      .send({
+        ...fixture(),
+        category,
+        startDate: { toString: null },
+        endDate: "2099-12-12",
+        submissionId: randomUUID(),
+      });
+    assert.equal(result.status, 400);
+    assert.ok(result.body.errors.category);
+    assert.ok(result.body.errors.startDate);
+  }
+});
+
 test("health reports an unavailable database honestly", async () => {
   const result = await request(app).get("/api/health");
   assert.equal(result.status, 503);

@@ -48,6 +48,7 @@ export default function CategoryFields({
         </fieldset>
       );
     const props = {
+      required: true,
       id: name,
       name,
       disabled,

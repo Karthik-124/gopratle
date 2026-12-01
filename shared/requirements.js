@@ -213,6 +213,7 @@ function text(value, max, min = 1) {
 export function validateRequirement(data, step, currentDate = today()) {
   const errors = {};
   const check = (number) => !step || step === number;
+  const category = typeof data.category === "string" ? data.category : "";
   if (check(1)) {
     if (!text(data.eventName, 120, 3))
       errors.eventName = "Enter an event name between 3 and 120 characters.";
@@ -224,18 +225,19 @@ export function validateRequirement(data, step, currentDate = today()) {
       errors.startDate = "Choose today or a future date.";
     if (
       data.endDate &&
-      (!validDate(data.endDate) || data.endDate < data.startDate)
+      (!validDate(data.endDate) ||
+        (validDate(data.startDate) && data.endDate < data.startDate))
     )
       errors.endDate = "End date must be on or after the start date.";
     if (!text(data.location, 120, 2))
       errors.location = "Enter a city or location (2–120 characters).";
     if (data.venue && !text(data.venue, 160))
       errors.venue = "Keep the venue under 160 characters.";
-    if (!Object.hasOwn(CATEGORIES, data.category || ""))
+    if (!Object.hasOwn(CATEGORIES, category))
       errors.category = "Choose who you are looking for.";
   }
-  const config = Object.hasOwn(CATEGORIES, data.category || "")
-    ? CATEGORIES[data.category]
+  const config = Object.hasOwn(CATEGORIES, category)
+    ? CATEGORIES[category]
     : null;
   for (const number of [2, 3]) {
     if (!check(number) || !config) continue;
