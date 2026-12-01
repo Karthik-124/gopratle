@@ -1,5 +1,16 @@
 # Deploy with Atlas, Render and Vercel
 
+## Current deployment
+
+- Frontend: https://gopratle-kappa.vercel.app
+- API: https://gopratle-api-9izp.onrender.com/api/health
+- Atlas database: `gopratle`, collection: `requirements`.
+- The existing Render service was created using the CLI on the free Singapore instance. It mounts the approved `backend/.env` as the protected file `/etc/secrets/backend.env` and starts with `node --env-file=/etc/secrets/backend.env backend/src/server.js`. Its cloud environment sets `FRONTEND_ORIGIN=https://gopratle-kappa.vercel.app`, `NODE_VERSION=24.14.0`, `NODE_ENV=production`, and `TRUST_PROXY=1`.
+- Vercel uses root directory `frontend`, includes the shared workspace, and embeds `NEXT_PUBLIC_API_URL=https://gopratle-api-9izp.onrender.com`. Its deployments currently use CLI uploads. The attempted Vercel GitHub connection was rejected by the provider, so Vercel auto-deploys from GitHub are not configured. Render is connected to the repository.
+- Live checks passed for all three category saves, safe retries, invalid-data rejection, CORS, and direct Atlas record verification. Synthetic test records are named `GoPratle deployment check`.
+
+The instructions below describe creating a fresh deployment from `render.yaml`; that route uses Render's `MONGODB_URI` environment secret instead of the existing service's mounted secret file.
+
 Run the checks locally first: `npm test`, `npm run test:integration`, `npm run build`.
 
 ## 1. MongoDB Atlas

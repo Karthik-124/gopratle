@@ -2,6 +2,8 @@
 
 Four-step event requirement posting: basics → category details → logistics → review and save. JavaScript, Next.js App Router, plain CSS, Express and MongoDB/Mongoose.
 
+**Live:** [GoPratle](https://gopratle-kappa.vercel.app) · [API health](https://gopratle-api-9izp.onrender.com/api/health)
+
 ## Run
 
 Requires Node.js 24 (`nvm use`) and a local MongoDB server or Atlas URI.
